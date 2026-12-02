@@ -17,13 +17,17 @@
   header img.icon { image-rendering: auto; }
   .shots { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 22px 0; }
   .shots img { width: 31%; min-width: 170px; max-width: 220px; border-radius: 18px; }
+  .wordmark { margin: 12px 0 6px; }
+  .wordmark .name { display:block; font-family: ui-serif, "New York", Georgia, "Times New Roman", serif; font-weight: 700; font-size: 46px; letter-spacing: 0; color: var(--ink); line-height: 1.1; }
+  .wordmark .sub { display:block; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 10px; padding-left: 10px; color: var(--muted); margin-top: 4px; }
+  .wordmark.small .name { font-size: 30px; }
 </style>
 </head>
 <body>
 <main>
   <header>
     <img class="icon" src="../icon.png" alt="City Hop Globe app icon">
-    <h1>CITY HOP GLOBE</h1>
+    <h1 class="wordmark"><span class="name">City Hop</span><span class="sub">GLOBE</span></h1>
     <p class="tag">Fly the world, find the city. For iPhone and iPad.</p>
     <p class="cta">
       <a href="https://apps.apple.com/app/id6839412104">

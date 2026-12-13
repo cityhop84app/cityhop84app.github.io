@@ -1,24 +1,133 @@
-:root { --bg:#2b2370; --panel:#3e31a2; --ink:#f4f1ff; --accent:#ffd84a; --muted:#c9c2f2; }
+/* City Hop website: the game's 8-bit look (pixel map, Press Start 2P, black game panels). */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('play/assets/PressStart2P-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+:root {
+  --sea: #40318d;
+  --ink: #f4f1ff;
+  --orange: #ffb43c;
+  --gold: #ffd75a;
+  --frame: #bfce72;
+  --green: #94e089;
+  --cyan: #67b6bd;
+  --muted: #c9c2f2;
+  --pixel: 'Press Start 2P', 'Courier New', monospace;
+}
+
 * { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--ink);
-  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-header { text-align:center; margin-bottom: 28px; }
-header img { width: 112px; height: 112px; image-rendering: pixelated; border-radius: 24px; }
-h1 { font-family: "Courier New", monospace; letter-spacing: 2px; color: var(--accent); margin: 12px 0 4px; }
-h2 { color: var(--accent); font-size: 1.15em; margin-top: 32px; }
-.tag { color: var(--muted); margin: 0; }
-.panel { background: var(--panel); border-radius: 14px; padding: 20px 22px; margin: 18px 0; }
-a { color: var(--accent); }
-nav { text-align:center; margin: 18px 0 8px; }
-nav a { margin: 0 10px; }
-footer { text-align:center; color: var(--muted); font-size: 14px; margin-top: 40px; }
-ul { padding-left: 22px; }
-.cta { margin: 22px 0 6px; }
-.cta img { width: auto; height: 54px; border-radius: 0; image-rendering: auto; }
-.soon { display: inline-block; padding: 12px 20px; border: 2px solid var(--accent); border-radius: 12px; color: var(--accent); font-weight: 600; }
-.daily h2 { margin-top: 0; }
+
+html { background: var(--sea); }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+}
+
+/* The game's world map, drifting slowly behind everything */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: url('play/assets/worldmap.png') repeat-x;
+  background-size: auto 100%;
+  image-rendering: pixelated;
+  animation: drift 180s linear infinite;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(24, 16, 70, 0.35);
+}
+@keyframes drift { to { background-position: -200vh 0; } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+main { max-width: 720px; margin: 0 auto; padding: 28px 18px 56px; }
+
+header { text-align: center; margin-bottom: 24px; }
+header > img { width: 96px; height: 96px; image-rendering: pixelated; border: 3px solid #000; box-shadow: 4px 4px 0 rgba(0,0,0,.5); }
+h1 { margin: 10px 0 6px; font-family: var(--pixel); font-size: 24px; letter-spacing: 1px; color: var(--orange); text-shadow: 3px 3px 0 #000; line-height: 1.4; }
+h1 img.logo { width: min(440px, 92%); image-rendering: pixelated; display: block; margin: 0 auto; }
+.tag { margin: 8px 0 0; font-family: var(--pixel); font-size: 10px; line-height: 2; color: var(--ink); text-shadow: 2px 2px 0 #000; }
+
+/* Hovering helicopter above the logo */
+.heli { position: relative; width: 88px; height: 88px; margin: 0 auto 4px; animation: hover 2.4s ease-in-out infinite; }
+.heli img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.heli .body { filter: drop-shadow(12px 18px 0 rgba(0,0,0,.3)); }
+.heli .rotor { animation: spin .12s steps(4) infinite; }
+@keyframes hover { 50% { transform: translateY(-6px); } }
+@keyframes spin { to { transform: rotate(90deg); } }
+@media (prefers-reduced-motion: reduce) { .heli, .heli .rotor { animation: none; } }
+
+.cta { margin: 20px 0 4px; }
+.cta img { height: 54px; width: auto; }
+
+/* Game panels */
+.panel {
+  background: rgba(0, 0, 0, 0.88);
+  border: 3px solid var(--frame);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.45);
+  padding: 20px 22px;
+  margin: 22px 0;
+}
+h2 {
+  font-family: var(--pixel);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--orange);
+  text-shadow: 2px 2px 0 #000;
+  margin: 28px 0 12px;
+}
+.panel > h2:first-child, .daily h2 { margin-top: 0; }
+h3 { font-family: var(--pixel); font-size: 12px; line-height: 1.7; color: var(--cyan); }
+
+a { color: var(--gold); }
+
+ul { list-style: none; padding-left: 0; }
+li { position: relative; padding-left: 22px; margin: 6px 0; }
+li::before { content: ''; position: absolute; left: 0; top: .55em; width: 9px; height: 9px; background: var(--green); box-shadow: 2px 2px 0 #000; }
+
+/* Pixel buttons */
 .play { margin: 16px 0 6px; }
-.playbtn { display: inline-block; padding: 12px 20px; background: var(--accent); color: #1b1550; border-radius: 12px; font-weight: 700; text-decoration: none; }
-.playbtn.outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
-.note { color: var(--muted); font-size: 15px; margin: 4px 0 0; }
+.playbtn {
+  display: inline-block;
+  font-family: var(--pixel);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 14px 18px 12px;
+  background: var(--orange);
+  color: #000;
+  text-decoration: none;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+}
+.playbtn:hover { background: var(--gold); }
+.playbtn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+.playbtn.outline { background: #000; color: var(--orange); border-color: var(--orange); }
+.playbtn.outline:hover { color: var(--gold); border-color: var(--gold); }
+.note { color: var(--muted); font-size: 15px; margin: 6px 0 0; }
+
+nav { text-align: center; margin: 22px 0 8px; font-family: var(--pixel); font-size: 10px; }
+nav a { margin: 0 10px; text-shadow: 2px 2px 0 #000; }
+footer { text-align: center; color: var(--ink); font-family: var(--pixel); font-size: 9px; margin-top: 28px; text-shadow: 2px 2px 0 #000; }
+
+.soon { display: inline-block; padding: 12px 18px; border: 3px solid var(--orange); color: var(--orange); font-family: var(--pixel); font-size: 12px; }
+
+@media (max-width: 420px) {
+  h2 { font-size: 13px; }
+  .playbtn { font-size: 11px; padding: 12px 14px 10px; }
+}
+
+.panel > :first-child { margin-top: 0; }
+.panel > :last-child { margin-bottom: 0; }
+
+@media (max-width: 560px) {
+  .playbtn { display: block; text-align: center; }
+}

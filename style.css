@@ -20,5 +20,5 @@ ul { padding-left: 22px; }
 .daily h2 { margin-top: 0; }
 .play { margin: 16px 0 6px; }
 .playbtn { display: inline-block; padding: 12px 20px; background: var(--accent); color: #1b1550; border-radius: 12px; font-weight: 700; text-decoration: none; }
-.playbtn.reddit { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.playbtn.outline { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
 .note { color: var(--muted); font-size: 15px; margin: 4px 0 0; }

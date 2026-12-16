@@ -3,7 +3,7 @@
 (function () {
   var APP_ID = "D3E34F29-8CED-49A3-A6E6-EE5E2ACB5AD1"; // City Hop in TelemetryDeck
   // App Store provider token (App Store Connect > App Analytics > campaign link). Leave empty until known.
-  var APPSTORE_PT = "";
+  var APPSTORE_PT = "129840571";
 
   var visitor = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Math.random()).slice(2);
   var params = new URLSearchParams(location.search);
